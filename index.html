@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pocket Lightning — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="center-shell">
+    <div class="login-card">
+      <div class="brand"><span class="bolt">⚡</span> Pocket Lightning</div>
+      <p class="login-tagline">Mint at the exact second it opens — no scripts, no terminal, no missed drops.</p>
+
+      <div id="banner"></div>
+      <div id="google-signin-button"></div>
+
+      <p class="login-foot">
+        Your private keys stay yours. Mint execution uses a small, separate wallet you control and fund.
+      </p>
+    </div>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    // GOOGLE_CLIENT_ID is injected at runtime by /js/config.js so the same
+    // static HTML works across environments without a build step.
+  </script>
+  <script src="/js/config.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pocket Lightning — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand"><span class="bolt">⚡</span> Pocket Lightning</div>
+      <div style="display:flex; align-items:center; gap:18px;">
+        <div class="clock"><span class="dot"></span><span id="clock-readout">--:--:--.---</span></div>
+        <div class="user-chip" id="user-chip"></div>
+      </div>
+    </header>
+
+    <div id="banner"></div>
+
+    <section class="grid">
+      <div class="card">
+        <p class="card-label">Owner Wallet</p>
+        <div class="status-row" id="owner-status">
+          <span class="status-dot"></span>
+          <span class="card-value" id="owner-status-text">Not connected</span>
+        </div>
+        <p class="address" id="owner-address"></p>
+        <button class="btn" id="connect-wallet-btn" style="margin-top:12px;">Connect Wallet</button>
+      </div>
+
+      <div class="card">
+        <p class="card-label">Mint Wallet <span style="color:var(--text-muted); font-weight:400;">(used by the bot)</span></p>
+        <div class="status-row" id="mint-status">
+          <span class="status-dot"></span>
+          <span class="card-value" id="mint-status-text">Not created</span>
+        </div>
+        <p class="address" id="mint-address"></p>
+        <button class="btn" id="create-mint-wallet-btn" style="margin-top:12px;">Create Mint Wallet</button>
+      </div>
+    </section>
+
+    <h2 class="section-title">Create Mint Task</h2>
+    <form class="task-form" id="task-form">
+      <div class="field">
+        <label for="contract">Contract Address</label>
+        <input id="contract" name="contractAddress" placeholder="0x..." required />
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" name="quantity" type="number" min="1" max="50" value="1" required />
+        </div>
+        <div class="field">
+          <label for="chain">Chain</label>
+          <select id="chain" name="chain">
+            <option value="ethereum">Ethereum</option>
+            <option value="base">Base</option>
+            <option value="arbitrum">Arbitrum</option>
+            <option value="polygon">Polygon</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="scheduledTime">Mint Time (optional — leave blank to mint as soon as you start it)</label>
+        <input id="scheduledTime" name="scheduledTime" type="datetime-local" />
+      </div>
+      <p class="hint">This saves the task. Scheduling and execution land in Part 2 — for now it sits as "pending".</p>
+      <button class="btn btn-primary" type="submit">Save Mint Task</button>
+    </form>
+
+    <h2 class="section-title">Recent Tasks</h2>
+    <div class="task-list" id="task-list">
+      <div class="empty-state">No mint tasks yet.</div>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
